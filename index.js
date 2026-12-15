@@ -13,5 +13,10 @@ function getComputerChoice() {
 
 // opens a prompt and returns the user's choice
 function getHumanChoice() {
-  return prompt('What is your choice: rock, paper or scissors?')
+  let choice = prompt('What is your choice: rock, paper or scissors?')
+  console.log(choice);
+  return choice
 }
+
+let humanScore = 0;
+let computerScore = 0;
