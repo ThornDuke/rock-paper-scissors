@@ -10,3 +10,8 @@ function getComputerChoice() {
   }
   else return 'scissors'
 }
+
+// opens a prompt and returns the user's choice
+function getHumanChoice() {
+  return prompt('What is your choice: rock, paper or scissors?')
+}
