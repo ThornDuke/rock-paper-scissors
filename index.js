@@ -14,7 +14,6 @@ function getComputerChoice() {
 // opens a prompt and returns the user's choice
 function getHumanChoice() {
   let choice = prompt('What is your choice: rock, paper or scissors?')
-  console.log(choice);
   return choice
 }
 
@@ -30,10 +29,10 @@ function playGame() {
     if (computerChoice === 'rock') {
       if (humanChoice === 'paper') {
         humanScore += 1;
-        console.log('You win! paper beats rock')
+        console.log('You win this round! paper beats rock')
       } else if (humanChoice === 'scissors') {
         computerScore += 1;
-        console.log('You lose! rock beats scissors')
+        console.log('You lose this round! rock beats scissors')
       } else if (humanChoice === 'rock') {
         tie = true
         console.log('Tie! rock - rock')
@@ -46,23 +45,23 @@ function playGame() {
         console.log('Tie! paper - paper')
       } else if (humanChoice === 'scissors') {
         humanScore += 1;
-        console.log('You win! scissors beats paper')
+        console.log('You win this round! scissors beats paper')
       } else if (humanChoice === 'rock') {
         computerScore += 1;
-        console.log('You lose! paper beats rock')
+        console.log('You lose this round! paper beats rock')
       }
     }
 
     if (computerChoice === 'scissors') {
       if (humanChoice === 'paper') {
         computerScore += 1;
-        console.log('You lose! scissors beat paper')
+        console.log('You lose this round! scissors beat paper')
       } else if (humanChoice === 'scissors') {
         tie = true;
         console.log('Tie! scissors - scissors')
       } else if (humanChoice === 'rock') {
         humanScore += 1;
-        console.log('You win! rock beats scissors')
+        console.log('You win this round! rock beats scissors')
       }
     }
 
@@ -75,8 +74,10 @@ function playGame() {
   while ((humanScore + computerScore) < 5) {
     let humanSelection = getHumanChoice()
     let computerSelection = getComputerChoice()
+    console.log(`Choices: computer ${computerSelection} | you ${humanSelection}`);
+    
     playRound(humanSelection, computerSelection)
-    console.log(`human: ${humanScore} - computer ${computerScore}`);
+    console.log(`Scores: human ${humanScore} | computer ${computerScore}`);
   }
   
   let winner = (humanScore > computerScore) ? 'The human' : 'The Monster';
