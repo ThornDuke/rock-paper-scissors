@@ -17,57 +17,57 @@ function getHumanChoice() {
   return choice
 }
 
-// plays a full game (five not tie rounds)
-function playGame() {
-  // plays a single round.
-  // returns true if the round is tie, else false
-  function playRound(humanChoice, computerChoice) {
-    humanChoice = humanChoice.toLowerCase();
-    computerChoice = computerChoice.toLowerCase();
-    let tie = false;
+// plays a single round.
+// returns true if the round is tie, else false
+function playRound(humanChoice, computerChoice) {
+  humanChoice = humanChoice.toLowerCase();
+  computerChoice = computerChoice.toLowerCase();
+  let tie = false;
 
-    if (computerChoice === 'rock') {
-      if (humanChoice === 'paper') {
-        humanScore += 1;
-        console.log('You win this round! paper beats rock')
-      } else if (humanChoice === 'scissors') {
-        computerScore += 1;
-        console.log('You lose this round! rock beats scissors')
-      } else if (humanChoice === 'rock') {
-        tie = true
-        console.log('Tie! rock - rock')
-      }
+  if (computerChoice === 'rock') {
+    if (humanChoice === 'paper') {
+      humanScore += 1;
+      console.log('You win this round! paper beats rock')
+    } else if (humanChoice === 'scissors') {
+      computerScore += 1;
+      console.log('You lose this round! rock beats scissors')
+    } else if (humanChoice === 'rock') {
+      tie = true
+      console.log('Tie! rock - rock')
     }
-
-    if (computerChoice === 'paper') {
-      if (humanChoice === 'paper') {
-        tie = true;
-        console.log('Tie! paper - paper')
-      } else if (humanChoice === 'scissors') {
-        humanScore += 1;
-        console.log('You win this round! scissors beats paper')
-      } else if (humanChoice === 'rock') {
-        computerScore += 1;
-        console.log('You lose this round! paper beats rock')
-      }
-    }
-
-    if (computerChoice === 'scissors') {
-      if (humanChoice === 'paper') {
-        computerScore += 1;
-        console.log('You lose this round! scissors beat paper')
-      } else if (humanChoice === 'scissors') {
-        tie = true;
-        console.log('Tie! scissors - scissors')
-      } else if (humanChoice === 'rock') {
-        humanScore += 1;
-        console.log('You win this round! rock beats scissors')
-      }
-    }
-
-    return tie;
   }
 
+  if (computerChoice === 'paper') {
+    if (humanChoice === 'paper') {
+      tie = true;
+      console.log('Tie! paper - paper')
+    } else if (humanChoice === 'scissors') {
+      humanScore += 1;
+      console.log('You win this round! scissors beats paper')
+    } else if (humanChoice === 'rock') {
+      computerScore += 1;
+      console.log('You lose this round! paper beats rock')
+    }
+  }
+
+  if (computerChoice === 'scissors') {
+    if (humanChoice === 'paper') {
+      computerScore += 1;
+      console.log('You lose this round! scissors beat paper')
+    } else if (humanChoice === 'scissors') {
+      tie = true;
+      console.log('Tie! scissors - scissors')
+    } else if (humanChoice === 'rock') {
+      humanScore += 1;
+      console.log('You win this round! rock beats scissors')
+    }
+  }
+
+  return tie;
+}
+
+// plays a full game (five not tie rounds)
+function playGame() {
   let humanScore = 0;
   let computerScore = 0;
 
@@ -75,11 +75,11 @@ function playGame() {
     let humanSelection = getHumanChoice()
     let computerSelection = getComputerChoice()
     console.log(`Choices: computer ${computerSelection} | you ${humanSelection}`);
-    
+
     playRound(humanSelection, computerSelection)
     console.log(`Scores: human ${humanScore} | computer ${computerScore}`);
   }
-  
+
   let winner = (humanScore > computerScore) ? 'The human' : 'The Monster';
   console.log();
   console.log(`${winner} wins the game ${(humanScore > computerScore) ? humanScore : computerScore} to ${(humanScore > computerScore) ? computerScore : humanScore}`);
