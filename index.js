@@ -17,6 +17,12 @@ function getHumanChoice() {
   return choice
 }
 
+function showRoundWinner(text) {
+  let roundOutcome = document.querySelector('#round-result');
+  roundOutcome.textContent = text;
+  console.log(text);
+}
+
 // plays a single round.
 // returns true if the round is tie, else false
 function playRound(humanChoice, computerChoice) {
@@ -32,39 +38,39 @@ function playRound(humanChoice, computerChoice) {
   if (computerChoice === 'rock') {
     if (humanChoice === 'paper') {
       humanScore += 1;
-      console.log('You win this round! paper beats rock')
+      showRoundWinner('You win this round! paper beats rock')
     } else if (humanChoice === 'scissors') {
       computerScore += 1;
-      console.log('You lose this round! rock beats scissors')
+      showRoundWinner('You lose this round! rock beats scissors')
     } else if (humanChoice === 'rock') {
       tie = true
-      console.log('Tie! rock - rock')
+      showRoundWinner('Tie! rock - rock')
     }
   }
 
   if (computerChoice === 'paper') {
     if (humanChoice === 'paper') {
       tie = true;
-      console.log('Tie! paper - paper')
+      showRoundWinner('Tie! paper - paper')
     } else if (humanChoice === 'scissors') {
       humanScore += 1;
-      console.log('You win this round! scissors beats paper')
+      showRoundWinner('You win this round! scissors beats paper')
     } else if (humanChoice === 'rock') {
       computerScore += 1;
-      console.log('You lose this round! paper beats rock')
+      showRoundWinner('You lose this round! paper beats rock')
     }
   }
 
   if (computerChoice === 'scissors') {
     if (humanChoice === 'paper') {
       computerScore += 1;
-      console.log('You lose this round! scissors beat paper')
+      showRoundWinner('You lose this round! scissors beat paper')
     } else if (humanChoice === 'scissors') {
       tie = true;
-      console.log('Tie! scissors - scissors')
+      showRoundWinner('Tie! scissors - scissors')
     } else if (humanChoice === 'rock') {
       humanScore += 1;
-      console.log('You win this round! rock beats scissors')
+      showRoundWinner('You win this round! rock beats scissors')
     }
   }
 

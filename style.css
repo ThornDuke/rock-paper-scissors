@@ -14,6 +14,7 @@ html {
 #round-result {
   font-size: 24px;
   font-weight: bold;
+  height: 34px;
 }
 
 #scores-container {
