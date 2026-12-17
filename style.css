@@ -1,0 +1,35 @@
+html {
+  padding: 0;
+  margin: 0;
+  box-sizing: content-box;
+}
+
+#button-container {
+  display: flex;
+  gap: 5px;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+#round-result {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+#scores-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  border: 1px solid black;
+  padding: 15px;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+#you-scores,
+#computer-scores {
+  display: flex;
+  flex-direction: column;
+  font-size: 16px;
+  font-weight: normal;
+}
