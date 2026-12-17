@@ -1,3 +1,6 @@
+let humanScore = 0;
+let computerScore = 0;
+
 // returns a random value between 'rock', 'paper' and 'scissors'
 function getComputerChoice() {
   // a random number between 1 an 90
@@ -11,12 +14,6 @@ function getComputerChoice() {
   else return 'scissors'
 }
 
-// opens a prompt and returns the user's choice
-function getHumanChoice() {
-  let choice = prompt('What is your choice: rock, paper or scissors?')
-  return choice
-}
-
 function showRoundWinner(text) {
   let roundOutcome = document.querySelector('#round-result');
   roundOutcome.textContent = text;
@@ -26,11 +23,6 @@ function showRoundWinner(text) {
 // plays a single round.
 // returns true if the round is tie, else false
 function playRound(humanChoice, computerChoice) {
-  // =============================================
-  let humanScore = 0;
-  let computerScore = 0;
-  // =============================================
-
   humanChoice = humanChoice.toLowerCase();
   computerChoice = computerChoice.toLowerCase();
   let tie = false;
@@ -77,28 +69,31 @@ function playRound(humanChoice, computerChoice) {
   return tie;
 }
 
-// plays a full game (five not tie rounds)
-function playGame() {
-  let humanScore = 0;
-  let computerScore = 0;
+function showScores(humanScore, computerScore) {
+  let humanScoreDisplay = document.querySelector('#you-score')
+  let computerScoreDisplay = document.querySelector('#computer-score')
 
-  while ((humanScore + computerScore) < 5) {
-    let humanSelection = getHumanChoice()
-    let computerSelection = getComputerChoice()
-    console.log(`Choices: computer ${computerSelection} | you ${humanSelection}`);
+  humanScoreDisplay.textContent = humanScore;
+  computerScoreDisplay.textContent = computerScore;
 
-    playRound(humanSelection, computerSelection)
-    console.log(`Scores: human ${humanScore} | computer ${computerScore}`);
-  }
-
-  let winner = (humanScore > computerScore) ? 'The human' : 'The Monster';
-  console.log();
-  console.log(`${winner} wins the game ${(humanScore > computerScore) ? humanScore : computerScore} to ${(humanScore > computerScore) ? computerScore : humanScore}`);
+  console.log(`Scores: human ${humanScore} | computer ${computerScore}`);
 }
 
-// playGame()
+function proclaimWinner(humanScore, computerScore) {
+  let winner = (humanScore > computerScore) ? 'The human' : 'The Monster';
 
-const buttons = document.querySelectorAll('button');
+  let resultContainer = document.querySelector('#result-container');
+  resultContainer.textContent = `${winner} wins the game ${(humanScore > computerScore) ? humanScore : computerScore} to ${(humanScore > computerScore) ? computerScore : humanScore}`;
+}
+
+function disableButtons() {
+  const buttons = document.querySelectorAll('#button-container button');
+  for (let button of buttons) {
+    button.disabled = true;
+  }
+}
+
+const buttons = document.querySelectorAll('#button-container button');
 for (let button of buttons) {
   button.addEventListener('click', e => handleButtonClick(e))
 }
@@ -106,4 +101,22 @@ function handleButtonClick(e) {
   let humanChoice = e.target.id;
   let computerChoice = getComputerChoice()
   playRound(humanChoice, computerChoice);
+  showScores(humanScore, computerScore);
+  
+  if ((humanScore + computerScore) >= 5) {
+    proclaimWinner(humanScore, computerScore);
+    disableButtons()
+    newGameButton.disabled = false;
+  }
 }
+
+const newGameButton = document.querySelector('#new-game');
+newGameButton.addEventListener('click', (e) => {
+  humanScore = 0;
+  computerScore = 0;
+  showScores(humanScore, computerScore);
+  for (let button of buttons) {
+    button.disabled = false;
+  }
+  e.target.disabled = true;
+})
