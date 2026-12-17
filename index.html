@@ -7,10 +7,25 @@
 </head>
 <body>
   <h1>Rock Paper Scissors</h1>
-
-  <p>This page allows you to play 'rock, paper, scissors'. To play, open the devtools by pressing the <code>F12</code> key and make your choice when the browser asks for it.</p>
-
-  <p>To play another game refresh the page.</p>
+  <div id="button-container">
+    <button id="rock">Rock</button>
+    <button id="paper">Paper</button>
+    <button id="scissors">Scissors</button>
+  </div>
+  <div id="messages-container">
+    <pi id="round-result"></p>
+    <div id="scores-container">
+      <div id="you-scores">
+        <label for="you-score">You</label>
+        <input type="text" name="you-score" id="you-score">
+      </div>
+      <div id="computer-scores">
+        <label for="computer-score">Computer</label>
+        <input type="text" name="computer-score" id="computer-score">
+      </div>
+    </div>
+  </div>
+  <div id="result-container"></div>
 
   <script src="index.js"></script>
 </body>

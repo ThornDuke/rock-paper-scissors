@@ -20,6 +20,11 @@ function getHumanChoice() {
 // plays a single round.
 // returns true if the round is tie, else false
 function playRound(humanChoice, computerChoice) {
+  // =============================================
+  let humanScore = 0;
+  let computerScore = 0;
+  // =============================================
+
   humanChoice = humanChoice.toLowerCase();
   computerChoice = computerChoice.toLowerCase();
   let tie = false;
@@ -85,4 +90,14 @@ function playGame() {
   console.log(`${winner} wins the game ${(humanScore > computerScore) ? humanScore : computerScore} to ${(humanScore > computerScore) ? computerScore : humanScore}`);
 }
 
-playGame()
+// playGame()
+
+const buttons = document.querySelectorAll('button');
+for (let button of buttons) {
+  button.addEventListener('click', e => handleButtonClick(e))
+}
+function handleButtonClick(e) {
+  let humanChoice = e.target.id;
+  let computerChoice = getComputerChoice()
+  playRound(humanChoice, computerChoice);
+}
